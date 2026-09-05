@@ -2,7 +2,7 @@ import React from 'react'
 import { useContext } from 'react'
 import Herosection from '../component/home/Herosection';
 import { useProduct } from '../context/ProductContext'
-import ProductCard from '../component/product/ProductCard';
+import ProductCard from '../component/product/Productcard';
 import Navbar from '../component/layout/Navbar';
 
 function Homepage() {

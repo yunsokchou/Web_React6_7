@@ -1,7 +1,18 @@
 import { useNavigate } from "react-router-dom";
 import { FiShoppingCart } from "react-icons/fi";
+import { useContext } from "react";
+import { CartContext } from "../../context/CartContext";
 
 const ProductCard = ({ product }) => {
+
+  const {addToCart} = useContext(CartContext);
+
+  const handleAddtoCart = (e)=>{
+    e.stopPrpagation();
+    console.log("Add product : ", product);
+
+    addToCart(product);
+  }
   const navigate = useNavigate();
 
   const discountPercent = product.originalprice && product.originalprice > product.price
@@ -54,7 +65,8 @@ const ProductCard = ({ product }) => {
             )}
           </div>
 
-          <button className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] hover:bg-emerald-700 hover:shadow-md active:scale-[0.98]">
+          <button
+          onClick={handleAddtoCart} className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] hover:bg-emerald-700 hover:shadow-md active:scale-[0.98]">
             <FiShoppingCart className="text-sm" />
             Add to Cart
           </button>

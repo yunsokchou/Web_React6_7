@@ -6,6 +6,7 @@ import Homepage from "./page/Homepage";
 import Mainlayout from "./component/layout/Mainlayout";
 import ProductDetail from "./component/product/ProductDetail";
 import Shoppage from "./page/Shoppage";
+import ShoppingCart from "./page/ShoppingCart";
 
 function App() {
   return (
@@ -14,9 +15,9 @@ function App() {
 
         <Route path='/' element={<Mainlayout />}>
         <Route path='/' element={<Homepage />}/>
-        <Route path='/' element={<ProductDetail/>}/>
-        <Route path='/' element={<Shoppage/>}/>
-      
+        <Route path='/product/:id' element={<ProductDetail/>}/>
+        <Route path='/shop' element={<Shoppage/>}/>
+      <Route path="/shopingcart" element={<ShoppingCart/>}/>
         </Route>
 
       </Routes>

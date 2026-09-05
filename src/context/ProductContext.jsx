@@ -22,7 +22,6 @@ export const ProductProvider = ({ children }) => {
             [product, selectCategory, selectbrand],
         );
     };
-
     return (
         <ProductContext.Provider
             value={{

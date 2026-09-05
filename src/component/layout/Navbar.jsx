@@ -1,12 +1,12 @@
 import React from 'react'
 import { useState } from "react";
+import ShoppingCart from '../../page/ShoppingCart';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <nav className="border-b border-gray-800 bg-[#030712]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-
         
           {/* Logo */}
           <a href="#" className="flex items-center gap-3">
@@ -32,7 +32,7 @@ function Navbar() {
           </a>
 
           <a
-            href="#"
+            href="shop"
             className="text-lg font-medium text-white hover:text-blue-500"
           >
             Shop
@@ -51,6 +51,7 @@ function Navbar() {
           >
             Contact
           </a>
+          <ShoppingCart open={isOpen} setopen={setIsOpen}/>
         </div>
 
         {/* Desktop Buttons */}
@@ -114,6 +115,8 @@ function Navbar() {
               Get started
             </a>
           </div>
+
+          
 
         </div>
       )}
